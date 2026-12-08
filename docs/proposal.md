@@ -3,7 +3,7 @@
 **Project:** P4 MemLab, from the catalogue
 
 **Members:**
-1. Haider Waseem (roll no. TBD, GitHub: Haider-Waseem), Sprint 1 Scrum Master
+1. Haider Waseem (roll no. F2024266167, GitHub: Haider-Waseem), Sprint 1 Scrum Master
 2. TBD (roll no., GitHub)
 3. TBD (roll no., GitHub)
 4. TBD (roll no., GitHub)
@@ -71,4 +71,4 @@ The compiled core runs inside the backend container. The database has related `u
 
 **Stories:** US01 to US06 (21 points), owned by Haider until other members join.
 
-**Milestone:** TBD (add link)
+**Milestone:** [(add link)](https://github.com/Haider-Waseem-V18-Group-Project/PageScope/milestone/1)
