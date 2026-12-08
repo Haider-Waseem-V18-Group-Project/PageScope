@@ -1,4 +1,4 @@
-# Proposal - PageScope (Team TBD, Section V18)
+# Proposal - PageScope ( Haider Waseem Section V18)
 
 **Project:** P4 MemLab, from the catalogue
 
