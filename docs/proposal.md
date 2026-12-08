@@ -71,4 +71,4 @@ The compiled core runs inside the backend container. The database has related `u
 
 **Stories:** US01 to US06 (21 points), owned by Haider until other members join.
 
-**Milestone:** [(add link)](https://github.com/Haider-Waseem-V18-Group-Project/PageScope/milestone/1)
+**Milestone:** (https://github.com/Haider-Waseem-V18-Group-Project/PageScope/milestone/1)
