@@ -1,10 +1,10 @@
-# Proposal - PageScope ( Haider Waseem Section V18)
+# Proposal - PageScope (Haider Waseem & M. Furqan Ahmed, Section V18)
 
 **Project:** P4 MemLab, from the catalogue
 
 **Members:**
 1. Haider Waseem (roll no. F2024266167, GitHub: Haider-Waseem), Sprint 1 Scrum Master
-2. TBD (roll no., GitHub)
+2. M. Furqan Ahmed (roll no. F2024266823, GitHub: TBD)
 3. TBD (roll no., GitHub)
 4. TBD (roll no., GitHub)
 
@@ -13,6 +13,7 @@ Our users are going to be undergraduate students taking this course Operating Sy
 
 ## What makes ours different
 No other team in V18 is currently building MemLab, because we do not know who is doing it apart from us.
+
 ## OS core
 Written in C, built with a Makefile.
 
@@ -63,12 +64,12 @@ The compiled core runs inside the backend container. The database has related `u
 
 | Risk | Fallback |
 |---|---|
-| The team is not complete, leaving too much work for four weeks | Raise it with the instructor immediately; build required features only and skip stretch goals |
+| The team is still not complete (currently 2 of 4 members), leaving a heavy workload for four weeks | Raise it with the instructor immediately; build required features only and skip stretch goals |
 | Cloud sign-up or deployment fails | Test deployment early and try another free host; on demo day, run Docker Compose on a laptop with a recording of any earlier live deployment |
 
 ## Sprint 1 plan
 **Goal:** the OS core runs on its own from the terminal, CI builds it, and it is tagged `v0.1`.
 
-**Stories:** US01 to US06 (21 points), owned by Haider until other members join.
+**Stories:** US01 to US06 (21 points), currently assigned to Haider and open for splitting with M. Furqan Ahmed and any additional members who join.
 
-**Milestone:** (https://github.com/Haider-Waseem-V18-Group-Project/PageScope/milestone/1)
+**Milestone:** https://github.com/Haider-Waseem-V18-Group-Project/PageScope/milestone/1
