@@ -1,6 +1,8 @@
 # PageScope backlog
 
-Each story is one GitHub issue. Owners marked TBD are assigned when members join.
+Each story is one GitHub issue.
+
+**Current team:** Haider Waseem (F2024266167, `@Haider-Waseem`) and M. Furqan Ahmed (F2024266823, GitHub: TBD). Sprint 1 stories (`US01`–`US06`) are currently assigned to `@Haider-Waseem` and open for splitting with M. Furqan Ahmed; stories marked `TBD` are pending assignment among current and incoming team members.
 
 ## US01: Contiguous allocation
 As a student, I want to allocate and free memory with First, Best, Worst and Next Fit, so that I can compare where processes are placed.
@@ -48,7 +50,7 @@ As a student, I want clear errors for wrong input, so that I know how to correct
 Acceptance criteria
 - [ ] Empty, negative and oversized input is rejected without crashing
 - [ ] System call return values are checked
-- [ ] valgrind reports no leaks or errors
+- [ ] `valgrind` reports no leaks or errors
 
 Estimate: 3 points · Sprint 1 · Owner: @Haider-Waseem
 
@@ -56,9 +58,9 @@ Estimate: 3 points · Sprint 1 · Owner: @Haider-Waseem
 As a team member, I want the core to build and test automatically, so that broken code is caught before merging.
 
 Acceptance criteria
-- [ ] make builds the core on a clean Linux machine
+- [ ] `make` builds the core on a clean Linux machine
 - [ ] GitHub Actions builds and tests every pull request
-- [ ] README shows how to run sample input
+- [ ] `README` shows how to run sample input
 
 Estimate: 2 points · Sprint 1 · Owner: @Haider-Waseem
 
@@ -137,7 +139,7 @@ Estimate: 3 points · Sprint 3 · Owner: TBD
 As a student, I want to open PageScope from a public link, so that I can use it from any device.
 
 Acceptance criteria
-- [ ] docker compose up starts the full stack
+- [ ] `docker compose up` starts the full stack
 - [ ] The public HTTPS link works
 - [ ] A demo account is available
 
