@@ -2,7 +2,7 @@
 
 Each story is one GitHub issue.
 
-**Team:** Haider Waseem (F2024266167, [@Haider-Waseem](https://github.com/Haider-Waseem)), M. Furqan Ahmed (F2024266823, GitHub: TBD), M. Afzal Hayat (roll no. TBD, [@afzalhayyat12](https://github.com/afzalhayyat12)), and M. Abdullah Naseer (roll no. TBD, [@ABDULLAHN2005](https://github.com/ABDULLAHN2005)). Sprint 1 stories (`US01`–`US06`) are currently assigned to `@Haider-Waseem` and ready to be distributed across the team; stories marked `TBD` will be assigned during sprint planning.
+**Team:** Haider Waseem (F2024266167, [@Haider-Waseem](https://github.com/Haider-Waseem)), M. Furqan Ahmed (F2024266823, GitHub: [@Furqan-Ahmed2006](https://github.com/Furqan-Ahmed2006))), M. Afzal Hayat (roll no. TBD, [@afzalhayyat12](https://github.com/afzalhayyat12)), and M. Abdullah Naseer (roll no. TBD, [@ABDULLAHN2005](https://github.com/ABDULLAHN2005)). Sprint 1 stories (`US01`–`US06`) are currently assigned to `@Haider-Waseem` and ready to be distributed across the team; stories marked `TBD` will be assigned during sprint planning.
 
 ## US01: Contiguous allocation
 As a student, I want to allocate and free memory with First, Best, Worst and Next Fit, so that I can compare where processes are placed.
