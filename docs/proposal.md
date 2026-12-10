@@ -64,12 +64,12 @@ The compiled core runs inside the backend container. The database has related `u
 
 | Risk | Fallback |
 |---|---|
-| Schedule slippage or uneven workload across the four-week timeline as newly joined members onboard | Split stories clearly at sprint planning, track progress through GitHub issues and PRs, and prioritize required features over stretch goals if behind schedule |
+| Schedule slippage or uneven workload across the four-week timeline as newly joined members onboard | Match stories to each member's technical strengths during sprint kickoff, track progress through GitHub issues and PRs, and prioritize required features over stretch goals if behind schedule |
 | Cloud sign-up or deployment fails | Test deployment early and try another free host; on demo day, run Docker Compose on a laptop with a recording of any earlier live deployment |
 
 ## Sprint 1 plan
 **Goal:** the OS core runs on its own from the terminal, CI builds it, and it is tagged `v0.1`.
 
-**Stories:** US01 to US06 (21 points), currently assigned to Haider and ready to be distributed across the full 4-member team.
+**Stories:** US01 to US06 (21 points), currently unassigned. Individual story owners will be finalized during the Sprint 1 kickoff meeting once the team reviews each member's comfort level with C and Linux; stories for Sprints 2–4 will be assigned at each respective sprint planning session.
 
 **Milestone:** https://github.com/Haider-Waseem-V18-Group-Project/PageScope/milestone/1
