@@ -4,7 +4,7 @@
 
 **Members:**
 1. Haider Waseem (roll no. F2024266167, GitHub: [Haider-Waseem](https://github.com/Haider-Waseem)), Sprint 1 Scrum Master
-2. M. Furqan Ahmed (roll no. F2024266823, GitHub: TBD)
+2. M. Furqan Ahmed (roll no. F2024266823, GitHub: [Furqan-Ahmed2006](https://github.com/Furqan-Ahmed2006))
 3. M. Afzal Hayat (roll no. TBD, GitHub: [afzalhayyat12](https://github.com/afzalhayyat12))
 4. M. Abdullah Naseer (roll no. TBD, GitHub: [ABDULLAHN2005](https://github.com/ABDULLAHN2005))
 
