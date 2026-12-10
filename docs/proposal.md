@@ -1,12 +1,12 @@
-# Proposal - PageScope (Haider Waseem & M. Furqan Ahmed, Section V18)
+# Proposal - PageScope (Section V18)
 
 **Project:** P4 MemLab, from the catalogue
 
 **Members:**
-1. Haider Waseem (roll no. F2024266167, GitHub: Haider-Waseem), Sprint 1 Scrum Master
+1. Haider Waseem (roll no. F2024266167, GitHub: [Haider-Waseem](https://github.com/Haider-Waseem)), Sprint 1 Scrum Master
 2. M. Furqan Ahmed (roll no. F2024266823, GitHub: TBD)
-3. TBD (roll no., GitHub)
-4. TBD (roll no., GitHub)
+3. M. Afzal Hayat (roll no. TBD, GitHub: [afzalhayyat12](https://github.com/afzalhayyat12))
+4. M. Abdullah Naseer (roll no. TBD, GitHub: [ABDULLAHN2005](https://github.com/ABDULLAHN2005))
 
 ## Problem and users
 Our users are going to be undergraduate students taking this course Operating Systems at UMT who are preparing for labs and their exams. Address translation, Memory allocation, and page replacement change step at each step, which is hard to understand from dry static textbook tables. PageScope lets a student enter their own desired example, watch every step and compare algorithms.
@@ -64,12 +64,12 @@ The compiled core runs inside the backend container. The database has related `u
 
 | Risk | Fallback |
 |---|---|
-| The team is still not complete (currently 2 of 4 members), leaving a heavy workload for four weeks | Raise it with the instructor immediately; build required features only and skip stretch goals |
+| Schedule slippage or uneven workload across the four-week timeline as newly joined members onboard | Split stories clearly at sprint planning, track progress through GitHub issues and PRs, and prioritize required features over stretch goals if behind schedule |
 | Cloud sign-up or deployment fails | Test deployment early and try another free host; on demo day, run Docker Compose on a laptop with a recording of any earlier live deployment |
 
 ## Sprint 1 plan
 **Goal:** the OS core runs on its own from the terminal, CI builds it, and it is tagged `v0.1`.
 
-**Stories:** US01 to US06 (21 points), currently assigned to Haider and open for splitting with M. Furqan Ahmed and any additional members who join.
+**Stories:** US01 to US06 (21 points), currently assigned to Haider and ready to be distributed across the full 4-member team.
 
 **Milestone:** https://github.com/Haider-Waseem-V18-Group-Project/PageScope/milestone/1
