@@ -4,7 +4,7 @@
 
 Each story is one GitHub issue.
 
-**Team:** Haider Waseem (F2024266167, [@Haider-Waseem](https://github.com/Haider-Waseem)), M. Furqan Ahmed (F2024266823, GitHub: TBD), M. Afzal Hayat (roll no. f20242661041, [@afzalhayyat12](https://github.com/afzalhayyat12)), and M. Abdullah Naseer (roll no. f2024266781, [@ABDULLAHN2005](https://github.com/ABDULLAHN2005)).
+**Team:** Haider Waseem (F2024266167, [@Haider-Waseem](https://github.com/Haider-Waseem)), M. Furqan Ahmed (F2024266823, GitHub:  [@Furqan-ahmed2006](https://github.com/furqan-ahmed2006)), M. Afzal Hayat (roll no. f20242661041, [@afzalhayyat12](https://github.com/afzalhayyat12)), and M. Abdullah Naseer (roll no. f2024266781, [@ABDULLAHN2005](https://github.com/ABDULLAHN2005)).
 
 Sprint 1 stories (`US01`–`US06`) are currently unassigned and will be finalized during the Sprint 1 kickoff meeting once the team reviews each member's comfort level with C and Linux; stories for Sprints 2–4 will be assigned at each respective sprint planning session.
 
