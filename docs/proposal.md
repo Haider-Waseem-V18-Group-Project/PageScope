@@ -5,8 +5,8 @@
 **Members:**
 1. Haider Waseem (roll no. F2024266167, GitHub: [Haider-Waseem](https://github.com/Haider-Waseem)), Sprint 1 Scrum Master
 2. M. Furqan Ahmed (roll no. F2024266823, GitHub: [Furqan-Ahmed2006](https://github.com/Furqan-Ahmed2006))
-3. M. Afzal Hayat (roll no. TBD, GitHub: [afzalhayyat12](https://github.com/afzalhayyat12))
-4. M. Abdullah Naseer (roll no. TBD, GitHub: [ABDULLAHN2005](https://github.com/ABDULLAHN2005))
+3. M. Afzal Hayat (roll no. F20242661041, GitHub: [afzalhayyat12](https://github.com/afzalhayyat12))
+4. M. Abdullah Naseer (roll no. F2024266781, GitHub: [ABDULLAHN2005](https://github.com/ABDULLAHN2005))
 
 ## Problem and users
 Our users are going to be undergraduate students taking this course Operating Systems at UMT who are preparing for labs and their exams. Address translation, Memory allocation, and page replacement change step at each step, which is hard to understand from dry static textbook tables. PageScope lets a student enter their own desired example, watch every step and compare algorithms.
