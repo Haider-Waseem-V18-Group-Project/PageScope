@@ -1,4 +1,3 @@
-/* Input checks and file rea
 #include <stdio.h>
 #include <stdlib.h>
 #include <errno.h>
@@ -38,6 +37,7 @@ int get_valid_number(int *number, int min, int max)
 
     if (value < min || value > max)
         return 0;
+    
 
     *number = (int)value;
     return 1;
