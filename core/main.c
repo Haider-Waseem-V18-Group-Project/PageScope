@@ -2,6 +2,7 @@
 #include <stdio.h>
 
 int get_valid_number(int *number, int min, int max);
+int read_sample_file(void);
 
 void run_fits(void);
 void run_replacement(void);
@@ -12,6 +13,12 @@ int main(void)
     int choice = 0;
 
     printf("1. Fits  2. Replacement  3. Paging\n");
+
+    if (!read_sample_file())
+    {
+        printf("Could not read sample file.\n");
+        return 1;
+    }
 
     if (!get_valid_number(&choice, 1, 3))
     {
