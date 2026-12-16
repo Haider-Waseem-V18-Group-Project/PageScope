@@ -43,6 +43,15 @@ static void best_fit(struct Block *head, int need) {
     struct Block *best = NULL;
     for (struct Block *b = head; b != NULL; b = b->next)
         if (!b->used && b->size >= need &&
+            (best == NULL || b->size > best->size))
+            best = b;               /* biggest so far */
+    if (best) take(best, need);
+    else printf("No space for %d\n", need);
+}
+static void worst_fit(struct Block *head, int need) {
+    struct Block *best = NULL;
+    for (struct Block *b = head; b != NULL; b = b->next)
+        if (!b->used && b->size >= need &&
             (best == NULL || b->size < best->size))
             best = b;               /* smallest so far */
     if (best) take(best, need);
