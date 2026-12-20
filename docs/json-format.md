@@ -112,6 +112,7 @@ What each step means:
 - `blocks`: the whole memory from left to right AFTER this step. `"pid": -1` means a free gap. `start` is worked out by adding up the sizes before it.
 - `success`: `false` if there was no gap big enough (or the pid was wrong, see below). Then `"start"` is `-1`, `"blocks"` is unchanged, and the step has a `"message"` such as `"No space for 700"`.
 - `stats`: the same numbers the core prints today. `external_fragmentation` is a whole-number percent.
+- A `free` step has the same fields: `size` is the size of the block that was released and `start` is where it was (both `-1` if it failed).
 - A `free` step for a pid that is not in memory, or an `alloc` for a pid that is already in memory, is also `"success": false` with a `"message"`.
 
 ---
