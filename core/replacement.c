@@ -72,6 +72,94 @@ static void print_frames(const int *frames, int count)
     printf(" ]");
 }
 
+/* ---- output helpers: the same code prints the menu text or the JSON answer ---- */
+
+static int json_mode = 0;      /* 1 while replacement_json() is running */
+static int steps_printed = 0;
+
+static void out_begin(const char *title, const char *json_name, int frame_count)
+{
+    if (json_mode)
+    {
+        printf("{\"ok\": true, \"module\": \"replacement\", \"algorithm\": \"%s\", "
+               "\"frames\": %d, \"steps\": [", json_name, frame_count);
+        steps_printed = 0;
+    }
+    else
+    {
+        printf("\n--- %s Page Replacement ---\n", title);
+    }
+}
+
+/* ref_bit is NULL for every algorithm except Clock */
+static void out_step(int step_no, int page, const int *frames, int frame_count,
+                     int hit, int replaced, const int *ref_bit, int hand)
+{
+    if (json_mode)
+    {
+        if (steps_printed > 0)
+        {
+            printf(", ");
+        }
+        steps_printed++;
+        printf("{\"page\": %d, \"frames\": [", page);
+        for (int f = 0; f < frame_count; f++)
+        {
+            printf(f > 0 ? ", %d" : "%d", frames[f]);
+        }
+        printf("], \"result\": \"%s\", \"replaced\": %d", hit ? "hit" : "fault", replaced);
+        if (ref_bit != NULL)
+        {
+            printf(", \"ref_bits\": [");
+            for (int f = 0; f < frame_count; f++)
+            {
+                printf(f > 0 ? ", %d" : "%d", frames[f] == -1 ? -1 : ref_bit[f]);
+            }
+            printf("], \"hand\": %d", hand);
+        }
+        printf("}");
+    }
+    else
+    {
+        printf("Step %d (Page %d): ", step_no, page);
+        print_frames(frames, frame_count);
+        if (ref_bit != NULL)
+        {
+            printf(" | Bits: [");
+            for (int f = 0; f < frame_count; f++)
+            {
+                if (frames[f] == -1)
+                {
+                    printf(" -");
+                }
+                else
+                {
+                    printf(" %d", ref_bit[f]);
+                }
+            }
+            printf(" ] | Hand->%d", hand);
+        }
+        printf(" | %s", hit ? "HIT" : "FAULT");
+        if (replaced != -1)
+        {
+            printf(" | Replaced: %d", replaced);
+        }
+        printf("\n");
+    }
+}
+
+static void out_end(int hits, int faults)
+{
+    if (json_mode)
+    {
+        printf("], \"hits\": %d, \"faults\": %d}\n", hits, faults);
+    }
+    else
+    {
+        printf("Total Hits: %d | Total Faults: %d\n", hits, faults);
+    }
+}
+
 static void sim_fifo(const int *refs, int n, int frame_count)
 {
     int frames[MAX_FRAMES];
@@ -82,7 +170,7 @@ static void sim_fifo(const int *refs, int n, int frame_count)
         frames[i] = -1;
     }
 
-    printf("\n--- FIFO Page Replacement ---\n");
+    out_begin("FIFO", "FIFO", frame_count);
     for (int i = 0; i < n; i++)
     {
         int page = refs[i];
@@ -117,16 +205,9 @@ static void sim_fifo(const int *refs, int n, int frame_count)
             }
         }
 
-        printf("Step %d (Page %d): ", i + 1, page);
-        print_frames(frames, frame_count);
-        printf(" | %s", hit ? "HIT" : "FAULT");
-        if (replaced != -1)
-        {
-            printf(" | Replaced: %d", replaced);
-        }
-        printf("\n");
+        out_step(i + 1, page, frames, frame_count, hit, replaced, NULL, 0);
     }
-    printf("Total Hits: %d | Total Faults: %d\n", hits, faults);
+    out_end(hits, faults);
 }
 
 static void sim_lru(const int *refs, int n, int frame_count)
@@ -141,7 +222,7 @@ static void sim_lru(const int *refs, int n, int frame_count)
         last_used[i] = -1;
     }
 
-    printf("\n--- LRU Page Replacement ---\n");
+    out_begin("LRU", "LRU", frame_count);
     for (int i = 0; i < n; i++)
     {
         int page = refs[i];
@@ -187,16 +268,9 @@ static void sim_lru(const int *refs, int n, int frame_count)
             }
         }
 
-        printf("Step %d (Page %d): ", i + 1, page);
-        print_frames(frames, frame_count);
-        printf(" | %s", (hit_idx != -1) ? "HIT" : "FAULT");
-        if (replaced != -1)
-        {
-            printf(" | Replaced: %d", replaced);
-        }
-        printf("\n");
+        out_step(i + 1, page, frames, frame_count, hit_idx != -1, replaced, NULL, 0);
     }
-    printf("Total Hits: %d | Total Faults: %d\n", hits, faults);
+    out_end(hits, faults);
 }
 
 static void sim_optimal(const int *refs, int n, int frame_count)
@@ -209,7 +283,7 @@ static void sim_optimal(const int *refs, int n, int frame_count)
         frames[i] = -1;
     }
 
-    printf("\n--- Optimal Page Replacement ---\n");
+    out_begin("Optimal", "OPTIMAL", frame_count);
     for (int i = 0; i < n; i++)
     {
         int page = refs[i];
@@ -264,16 +338,9 @@ static void sim_optimal(const int *refs, int n, int frame_count)
             }
         }
 
-        printf("Step %d (Page %d): ", i + 1, page);
-        print_frames(frames, frame_count);
-        printf(" | %s", hit ? "HIT" : "FAULT");
-        if (replaced != -1)
-        {
-            printf(" | Replaced: %d", replaced);
-        }
-        printf("\n");
+        out_step(i + 1, page, frames, frame_count, hit, replaced, NULL, 0);
     }
-    printf("Total Hits: %d | Total Faults: %d\n", hits, faults);
+    out_end(hits, faults);
 }
 
 static void sim_clock(const int *refs, int n, int frame_count)
@@ -288,7 +355,7 @@ static void sim_clock(const int *refs, int n, int frame_count)
         ref_bit[i] = 0;
     }
 
-    printf("\n--- Clock (Second-Chance) Page Replacement ---\n");
+    out_begin("Clock (Second-Chance)", "CLOCK", frame_count);
     for (int i = 0; i < n; i++)
     {
         int page = refs[i];
@@ -336,28 +403,9 @@ static void sim_clock(const int *refs, int n, int frame_count)
             }
         }
 
-        printf("Step %d (Page %d): ", i + 1, page);
-        print_frames(frames, frame_count);
-        printf(" | Bits: [");
-        for (int f = 0; f < frame_count; f++)
-        {
-            if (frames[f] == -1)
-            {
-                printf(" -");
-            }
-            else
-            {
-                printf(" %d", ref_bit[f]);
-            }
-        }
-        printf(" ] | Hand->%d | %s", hand, (hit_idx != -1) ? "HIT" : "FAULT");
-        if (replaced != -1)
-        {
-            printf(" | Replaced: %d", replaced);
-        }
-        printf("\n");
+        out_step(i + 1, page, frames, frame_count, hit_idx != -1, replaced, ref_bit, hand);
     }
-    printf("Total Hits: %d | Total Faults: %d\n", hits, faults);
+    out_end(hits, faults);
 }
 
 void run_replacement(void)
@@ -401,4 +449,52 @@ void run_replacement(void)
     {
         sim_clock(refs, ref_count, frame_count);
     }
+}
+
+/* JSON mode: algo is 0 = FIFO, 1 = LRU, 2 = OPTIMAL, 3 = CLOCK.
+   Checks the request, then prints one complete JSON answer. */
+void replacement_json(int algo, int frames, const int *refs, int ref_count)
+{
+    if (algo < 0 || algo > 3)
+    {
+        printf("{\"ok\": false, \"error\": \"Unknown algorithm\"}\n");
+        return;
+    }
+    if (frames < 1 || frames > MAX_FRAMES)
+    {
+        printf("{\"ok\": false, \"error\": \"frames must be between 1 and %d\"}\n", MAX_FRAMES);
+        return;
+    }
+    if (ref_count < 1 || ref_count > MAX_REF)
+    {
+        printf("{\"ok\": false, \"error\": \"reference must have 1 to %d numbers\"}\n", MAX_REF);
+        return;
+    }
+    for (int i = 0; i < ref_count; i++)
+    {
+        if (refs[i] < 0 || refs[i] > 1000000)
+        {
+            printf("{\"ok\": false, \"error\": \"each page number must be between 0 and 1000000\"}\n");
+            return;
+        }
+    }
+
+    json_mode = 1;
+    if (algo == 0)
+    {
+        sim_fifo(refs, ref_count, frames);
+    }
+    else if (algo == 1)
+    {
+        sim_lru(refs, ref_count, frames);
+    }
+    else if (algo == 2)
+    {
+        sim_optimal(refs, ref_count, frames);
+    }
+    else
+    {
+        sim_clock(refs, ref_count, frames);
+    }
+    json_mode = 0;
 }

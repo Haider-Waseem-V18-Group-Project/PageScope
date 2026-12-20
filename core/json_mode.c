@@ -32,25 +32,6 @@ void replacement_json(int algo, int frames, const int *refs, int ref_count);
 void paging_json(int page_size, const int *page_table, int table_count,
                  int tlb_size, const int *addresses, int addr_count);
 
-/* TEMPORARY stand-ins. "weak" means: if a real function with the same name
-   exists in another file, the real one is used automatically.
-   Delete these two when replacement.c and paging.c have the real ones. */
-__attribute__((weak)) void replacement_json(int algo, int frames,
-                                            const int *refs, int ref_count)
-{
-    (void)algo; (void)frames; (void)refs; (void)ref_count;
-    printf("{\"ok\": false, \"error\": \"Page replacement is not ready for JSON mode yet\"}\n");
-}
-
-__attribute__((weak)) void paging_json(int page_size, const int *page_table,
-                                       int table_count, int tlb_size,
-                                       const int *addresses, int addr_count)
-{
-    (void)page_size; (void)page_table; (void)table_count;
-    (void)tlb_size; (void)addresses; (void)addr_count;
-    printf("{\"ok\": false, \"error\": \"Paging is not ready for JSON mode yet\"}\n");
-}
-
 /* the request text and its pieces ("tokens") */
 static const char *js;
 static jsmntok_t tok[MAX_TOKENS];
