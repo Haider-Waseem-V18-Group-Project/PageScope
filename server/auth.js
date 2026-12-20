@@ -1,14 +1,17 @@
 // auth.js - register and login (US07).
 // PLACEHOLDER written by Haider. Member 3 replaces this whole file.
 //
-// Keep these two names exported at the bottom, because other files use them:
-//   router        the /register and /login addresses
-//   requireLogin  a "guard": put it before a route so only logged-in users get in.
-//                 After it runs, req.userId is the id of the logged-in user.
+// FIRST read the section "The agreed API" in server/README.md. It says exactly
+// which addresses, request bodies, answers and status codes to use.
 //
-// Ready for you in package.json: bcryptjs (hashing passwords) and
-// jsonwebtoken (login tokens). The secret is config.JWT_SECRET.
-// Table: users (see schema.sql, you own that file).
+// Keep these three names exported at the bottom, because other files use them:
+//   router         the /register and /login addresses
+//   requireLogin   guard: only logged-in users get through; sets req.userId
+//   optionalLogin  never blocks; sets req.userId to the user id, or null for a guest
+//
+// Libraries ready in package.json: bcryptjs (hash passwords) and jsonwebtoken
+// (login tokens, signed with config.JWT_SECRET). Table: users (schema.sql, yours).
+// Also replace the pretend user in seed.sql with a demo account that can log in.
 
 const express = require('express');
 const router = express.Router();
@@ -22,11 +25,15 @@ router.post('/login', (req, res) => {
 });
 
 // PRETEND login: everybody is user 1 (the seed user in seed.sql).
-// Member 3: replace this with the real check (read the token, find the user,
-// answer 401 with a clear error if it is missing or wrong).
 function requireLogin(req, res, next) {
   req.userId = 1;
   next();
 }
 
-module.exports = { router, requireLogin };
+// PRETEND: everybody is user 1.
+function optionalLogin(req, res, next) {
+  req.userId = 1;
+  next();
+}
+
+module.exports = { router, requireLogin, optionalLogin };
