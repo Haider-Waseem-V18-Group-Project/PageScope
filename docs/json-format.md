@@ -1,4 +1,4 @@
-# PageScope JSON format (draft v2, checked against the Sprint 1 core)
+# PageScope JSON format 
 
 ## How it works
 
