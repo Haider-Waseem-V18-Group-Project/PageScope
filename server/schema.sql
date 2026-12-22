@@ -1,5 +1,3 @@
--- schema.sql - the users table (US07). Owner: Member 3 (change it as you need).
--- Safe to run many times.
 
 CREATE TABLE IF NOT EXISTS users (
   id            SERIAL PRIMARY KEY,
