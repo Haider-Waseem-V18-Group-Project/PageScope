@@ -2,4 +2,4 @@
 Build: make
 Run: ./pagescope
 The setup server is in server/README.md
-MIT licence, by Serge Zaitsev
+JSON is read with jsmn (MIT licence, by Serge Zaitsev)
