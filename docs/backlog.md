@@ -12,8 +12,8 @@ Sprint 1 stories (`US01`–`US06`) are currently unassigned and will be finalize
 
 | Sprint | Stories | Focus | Count | Points | Owner |
 |---|---|---|---|---|---|
-| Sprint 1 | US01 – US06 | OS core algorithms, safe input handling, build & CI | 6 | 21 | Unassigned (TBD at kickoff) |
-| Sprint 2 | US07 – US09 | Authentication, backend API integration, saved traces | 3 | 11 | TBD |
+| Sprint 1 | US01 – US06 | OS core algorithms, safe input handling, build & CI | 6 | 21 | Haider Waseem |
+| Sprint 2 | US07 – US09 | Authentication, backend API integration, saved traces | 3 | 11 | M. Furqan Ahmed |
 | Sprint 3 | US10 – US13 | Interactive frontend screens & algorithm comparison | 4 | 16 | TBD |
 | Sprint 4 | US14 | Full-stack deployment & public HTTPS access | 1 | 5 | TBD |
 | **Total** | **US01 – US14** | **Complete PageScope release** | **14** | **53** | **—** |
