@@ -5,6 +5,8 @@ const router = express.Router();
 const db = require('./db');
 const { requireLogin } = require('./auth');
 
+const MAX_ID = 2147483647;
+
 // 1. Save a trace.
 router.post('/traces', requireLogin, async (req, res) => {
   try {
@@ -25,6 +27,13 @@ router.post('/traces', requireLogin, async (req, res) => {
       return res.status(400).json({
         ok: false,
         error: 'A valid run_id is required'
+      });
+    }
+
+    if (run_id > MAX_ID) {
+      return res.status(500).json({
+        ok: false,
+        error: 'Could not save trace'
       });
     }
 
@@ -96,14 +105,32 @@ router.get('/traces', requireLogin, async (req, res) => {
 // 3. Reopen one saved trace.
 router.get('/traces/:id', requireLogin, async (req, res) => {
   try {
-    const id = Number(req.params.id);
+    const rawId = req.params.id;
 
-    if (!Number.isSafeInteger(id) || id <= 0) {
+    if (!/^\d+$/.test(rawId)) {
       return res.status(404).json({
         ok: false,
         error: 'Trace not found'
       });
     }
+
+    const parsedId = BigInt(rawId);
+
+    if (parsedId <= 0n) {
+      return res.status(404).json({
+        ok: false,
+        error: 'Trace not found'
+      });
+    }
+
+    if (parsedId > BigInt(MAX_ID)) {
+      return res.status(500).json({
+        ok: false,
+        error: 'Could not load trace'
+      });
+    }
+
+    const id = Number(parsedId);
 
     const result = await db.query(
       `SELECT t.id, t.title, t.created_at,
