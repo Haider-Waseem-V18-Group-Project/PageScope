@@ -20,7 +20,7 @@ Sprint 1 stories (`US01`–`US06`) are currently unassigned and will be finalize
 
 ---
 
-## Sprint 1 — 21 Points · Owner: Unassigned (TBD at kickoff)
+## Sprint 1 — 21 Points · Owner: Haider Waseem
 
 ### US01: Contiguous allocation
 As a student, I want to allocate and free memory with First, Best, Worst and Next Fit, so that I can compare where processes are placed.
@@ -84,7 +84,7 @@ As a team member, I want the core to build and test automatically, so that broke
 
 ---
 
-## Sprint 2 — 11 Points · Owner: TBD
+## Sprint 2 — 11 Points · Owner: M. Furqan Ahmed
 
 ### US07: Account and login
 As a student, I want to register and log in, so that my work stays private.
@@ -94,7 +94,7 @@ As a student, I want to register and log in, so that my work stays private.
 - [ ] Wrong credentials give a clear error
 - [ ] Saved data requires login
 
-*Estimate: 3 points · Sprint 2 · Owner: TBD*
+*Estimate: 3 points · Sprint 2 · Owner: M. Furqan Ahmed*
 
 ### US08: Run through the API
 As a student, I want to submit a simulation from the web, so that I do not need Linux installed.
@@ -105,7 +105,7 @@ As a student, I want to submit a simulation from the web, so that I do not need 
 - [ ] Core failure or timeout returns a clear error
 - [ ] Endpoints are documented
 
-*Estimate: 5 points · Sprint 2 · Owner: TBD*
+*Estimate: 5 points · Sprint 2 · Owner: M. Afzal Hayat*
 
 ### US09: Saved traces
 As a student, I want to save and reopen my traces, so that I can revise them later.
@@ -115,7 +115,7 @@ As a student, I want to save and reopen my traces, so that I can revise them lat
 - [ ] A reference string file can be uploaded
 - [ ] Users see only their own traces
 
-*Estimate: 3 points · Sprint 2 · Owner: TBD*
+*Estimate: 3 points · Sprint 2 · Owner: Abdullah Naseer*
 
 ---
 
