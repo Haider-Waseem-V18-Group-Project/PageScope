@@ -21,6 +21,7 @@ struct Block {
     int size;
     int used;               /* 0 = free, 1 = used */
     int pid;                /* process number, -1 when the block is free */
+    int hole;               /* starting hole this block belongs to */
     struct Block *prev;
     struct Block *next;
 };
@@ -40,6 +41,7 @@ static int take(struct Block *b, int need, int pid) {
         rest->size = b->size - need;
         rest->used = 0;
         rest->pid = -1;
+        rest->hole = b->hole;
         rest->prev = b;
         rest->next = b->next;
         if (b->next) b->next->prev = rest;
@@ -97,21 +99,24 @@ static struct Block *next_fit(struct Block *head, struct Block **last,
     return NULL;
 }
 
-static void free_block(struct Block *b) {
+/* last is the Next Fit pointer (may be NULL): keep it valid when blocks merge */
+static void free_block(struct Block *b, struct Block **last) {
     b->used = 0;
     b->pid = -1;
-    if (b->next && !b->next->used) {          /* join with the next gap */
+    if (b->next && !b->next->used && b->next->hole == b->hole) {          /* join with the next gap */
         struct Block *n = b->next;
         b->size += n->size;
         b->next = n->next;
         if (n->next) n->next->prev = b;
+        if (last && *last == n) *last = b;
         free(n);
     }
-    if (b->prev && !b->prev->used) {          /* join with the previous gap */
+    if (b->prev && !b->prev->used && b->prev->hole == b->hole) {          /* join with the previous gap */
         struct Block *p = b->prev;
         p->size += b->size;
         p->next = b->next;
         if (b->next) b->next->prev = p;
+        if (last && *last == b) *last = p;
         free(b);
     }
 }
@@ -161,6 +166,7 @@ static struct Block *build_list(const int *sizes, int count) {
         b->size = sizes[i];
         b->used = 0;
         b->pid = -1;
+        b->hole = i;
         b->prev = tail;
         b->next = NULL;
         if (tail) tail->next = b;
@@ -199,7 +205,7 @@ static void free_demo(void) {
     say_if_failed(first_fit(head, 417, 2), 417);
     show(head);
     stats(head);
-    free_block(head->next);     /* free the 212 block */
+    free_block(head->next, NULL);     /* free the 212 block */
     show(head);
     stats(head);
     free_memory(head);
@@ -356,8 +362,7 @@ void contiguous_json(int algo, const int *holes, int hole_count,
                 success = 1;
                 start = start_of(head, b);
                 step_size = b->size;
-                free_block(b);      /* b may be freed here, do not use it again */
-                last = NULL;        /* Next Fit must not point at freed memory */
+                free_block(b, &last); /* b may be freed here, do not use it again */
             }
         }
 
