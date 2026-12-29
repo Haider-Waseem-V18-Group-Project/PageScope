@@ -31,9 +31,9 @@ router.post('/traces', requireLogin, async (req, res) => {
     }
 
     if (run_id > MAX_ID) {
-      return res.status(500).json({
+      return res.status(404).json({
         ok: false,
-        error: 'Could not save trace'
+        error: 'Run not found'
       });
     }
 
@@ -124,9 +124,9 @@ router.get('/traces/:id', requireLogin, async (req, res) => {
     }
 
     if (parsedId > BigInt(MAX_ID)) {
-      return res.status(500).json({
+      return res.status(404).json({
         ok: false,
-        error: 'Could not load trace'
+        error: 'Trace not found'
       });
     }
 
