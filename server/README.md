@@ -57,7 +57,7 @@ table, ask Haider).
 `index.js` loads `auth.js`, `run.js` and `traces.js`. Each of them exports a
 `router` (its addresses), and all addresses start with `/api`.
 `auth.js` also exports `requireLogin`. Put it in front of a route and the route
-gets `req.userId`. Today it pretends everybody is user 1.
+gets `req.userId`. It returns 401 without a valid login token.
 
 ## The agreed API (do not change it without telling Haider)
 
