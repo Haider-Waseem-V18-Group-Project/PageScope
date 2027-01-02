@@ -33,6 +33,9 @@ app.use('/api', require('./auth').router);
 app.use('/api', require('./run').router);
 app.use('/api', require('./traces').router);
 
+// the built website
+app.use(express.static(__dirname + '/../frontend/dist'));
+
 // unknown address
 app.use((req, res) => {
   res.status(404).json({ ok: false, error: 'Not found' });
