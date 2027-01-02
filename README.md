@@ -1,10 +1,28 @@
+
 # PageScope — Interactive Operating Systems Simulator
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Project-PageScope-6366F1?style=for-the-badge](https://img.shields.io/badge/Project-PageScope-6366F1?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Domain-Operating%20Systems-blue?style=for-the-badge](https://img.shields.io/badge/Domain-Operating%20Systems-blue?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Language-C-00599C?style=for-the-badge&logo=c](https://img.shields.io/badge/Language-C-00599C?style=for-the-badge\&logo=c)" />   \<img src="[https://img.shields.io/badge/Frontend-React-61DAFB?style=for-the-badge&logo=react&logoColor=black](https://img.shields.io/badge/Frontend-React-61DAFB?style=for-the-badge\&logo=react\&logoColor=black)" />   \<img src="[https://img.shields.io/badge/Backend-Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white](https://img.shields.io/badge/Backend-Node.js-339933?style=for-the-badge\&logo=nodedotjs\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Database-PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white](https://img.shields.io/badge/Database-PostgreSQL-4169E1?style=for-the-badge\&logo=postgresql\&logoColor=white)" /> \</p>
+![Project](https://img.shields.io/badge/Project-PageScope-6366F1?style=for-the-badge)
+![Domain](https://img.shields.io/badge/Domain-Operating%20Systems-blue?style=for-the-badge)
+![Language](https://img.shields.io/badge/Language-C-00599C?style=for-the-badge&logo=c)
+![Frontend](https://img.shields.io/badge/Frontend-React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Backend](https://img.shields.io/badge/Backend-Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Database](https://img.shields.io/badge/Database-PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 
-\<p align="center">   \<strong>Understand Operating Systems Through Interactive Simulations.\</strong>   \<br/>   An interactive, full-stack educational platform that visualizes memory management algorithms, simulates their execution, and helps students understand complex Operating Systems concepts step by step. \</p>
+<p align="center">
+  <strong>Understand Operating Systems Through Interactive Simulations.</strong>
+  <br/>
+  An interactive, full-stack educational platform that visualizes memory management algorithms, simulates their execution, and helps students understand complex Operating Systems concepts step by step.
+</p>
 
-\<p align="center">   \<a href="[https://pagescope-87ln.onrender.com/](https://pagescope-87ln.onrender.com/)">\<strong>🚀 Live Demo\</strong>\</a>   ·   \<a href="#features">Features\</a>   ·   \<a href="#technology-stack">Tech Stack\</a>   ·   \<a href="#getting-started">Installation\</a> \</p>
+<p align="center">
+  <a href="https://pagescope-87ln.onrender.com/"><strong>🚀 Live Demo</strong></a>
+  ·
+  <a href="#features">Features</a>
+  ·
+  <a href="#technology-stack">Tech Stack</a>
+  ·
+  <a href="#getting-started">Installation</a>
+</p>
 
 ---
 
